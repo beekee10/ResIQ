@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+.bg-primary {
+  background-color: #000000;
+}
+
+.bg-secondary {
+  background-color: #CB2957;
+}
+
+.bg-third {
+  background-color: #DDDDDD;
+}
