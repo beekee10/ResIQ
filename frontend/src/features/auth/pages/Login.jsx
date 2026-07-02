@@ -1,45 +1,91 @@
-import React from "react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth.jsx";
+
 
 const Login = () => {
-     const [state, setState] = React.useState("login");
-    const [name, setName] = React.useState("");
-    const [email, setEmail] = React.useState("");
-    const [password, setPassword] = React.useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const {loading,handleLogin}=useAuth();
+
+    const navigate = useNavigate();
+
+    const handleSubmit = (e) =>{
+        e.preventDefault();
+        handleLogin({email,password});
+        navigate("/Home");
+    }
+
+    if(loading){
+        return(<main><h1>Loading...</h1></main>)
+    }
 
     return (
-        <form className="flex flex-col gap-4 m-auto items-start p-8 py-12 w-80 sm:w-88 text-gray-500 rounded-lg shadow-xl border border-gray-200 bg-secondary">
-            <p className="text-2xl font-medium m-auto">
-                <span className="text-secondary">User</span> {state === "login" ? "Login" : "Sign Up"}
-            </p>
-            {state === "register" && (
-                <div className="w-full">
-                    <p>Name</p>
-                    <input onChange={(e) => setName(e.target.value)} value={name} placeholder="type here" className="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500" type="text" required />
+        <div className="min-h-screen bg-primary flex items-center justify-center px-4">
+            <form onSubmit={handleSubmit} className="w-full max-w-md bg-secondary border border-primary rounded-2xl shadow-2xl p-8">
+
+                <div className="text-center mb-8">
+                    <h1 className="text-3xl font-bold text-primary">
+                        Welcome Back
+                    </h1>
+                    <p className="text-gray-400 mt-2">
+                        Sign in to continue to your account
+                    </p>
                 </div>
-            )}
-            <div className="w-full ">
-                <p>Email</p>
-                <input onChange={(e) => setEmail(e.target.value)} value={email} placeholder="type here" className="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500" type="email" required />
-            </div>
-            <div className="w-full ">
-                <p>Password</p>
-                <input onChange={(e) => setPassword(e.target.value)} value={password} placeholder="type here" className="border border-gray-200 rounded w-full p-2 mt-1 outline-indigo-500" type="password" required />
-            </div>
-            {state === "register" ? (
-                <p>
-                    Already have account? <span onClick={() => setState("login")} className="text-indigo-500 cursor-pointer">click here</span>
-                </p>
-            ) : (
-                <p>
-                    Create an account? <span onClick={() => setState("register")} className="text-indigo-500 cursor-pointer">click here</span>
-                </p>
-            )}
-            <button className="bg-third  hover:bg-indigo-600 transition-all text-white w-full py-2 rounded-md cursor-pointer">
-                {state === "register" ? "Create Account" : "Login"}
-            </button>
-        </form>
+
+                <div className="mb-4">
+                    <label className="block mb-2 text-primary">
+                        Email
+                    </label>
+                    <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Enter your email"
+                        className="w-full p-3 rounded-lg border border-gray-600 bg-transparent text-primary focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                        required
+                    />
+                </div>
+
+                <div className="mb-2">
+                    <label className="block mb-2 text-primary">
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Enter your password"
+                        className="w-full p-3 rounded-lg border border-gray-600 bg-transparent text-primary focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                        required
+                    />
+                </div>
+
+                
+
+                <button
+                    type="submit"
+                    className="w-full my-5 py-3 rounded-lg bg-third text-primary font-semibold hover:scale-105 hover:bg-indigo-600 transition-all duration-300 cursor-pointer"
+                >
+                    Login 
+                </button>
+
+                <p className="text-center text-gray-400 mt-6">
+                    Don't have an account?{" "}
+
+                    <Link to="/register"
+                        className="text-indigo-400 hover:text-indigo-300">
+                        Register
+                    </Link>
+                    
+                </p >
+
+                
+
+            </form>
+        </div>
     );
+};
 
-}
-
-export default Login
+export default Login;

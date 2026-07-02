@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import blacklistModel from '../model/blacklist.model.js';
 
 const authMiddleware = async (req,res,next) => {
 
@@ -7,6 +8,14 @@ const authMiddleware = async (req,res,next) => {
     if(!token){
         return res.status(401).json({
             message:"Token not provided"
+        })
+    }
+
+    const isTokenBlacklisted = await blacklistModel.findOne({token})
+
+    if(isTokenBlacklisted){
+        return res.status(401).json({
+            message:"Token is Invalid"
         })
     }
 

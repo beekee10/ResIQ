@@ -3,6 +3,8 @@ import userModel from '../model/user.model.js'
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import cookie from 'cookie-parser';
+import blacklistModel from '../model/blacklist.model.js';
+
 
 // this is used to take user data {email,username,password} and then register and login user.
 // now if we want to register(save a new user). we need to save/crete the user in user 'Model' which we have already created i.e userModel
@@ -99,8 +101,34 @@ const loginUser = async(req,res) => {
 
 //logout user
 const logoutUser = async (req,res) => {
+    const token = req.cookies.token
+    
+    if(token){
+        await blacklistModel.create({token})
+    }
 
+    res.clearCookie("token")
+    res.status(201).json({
+        message:"User Logged out Successfully",
+    })
 }
 
 
-export  { registerUser, loginUser, logoutUser};
+// get information of the user
+const getProfile = async (req,res) =>{
+
+    const user = await userModel.findById(req.user.id);
+
+     res.status(200).json({
+        message:"User Details fetched successfully",
+        user:{
+            id:user._id,
+            username:user.username,
+            email:user.email
+
+        }
+     })
+}
+
+
+export  { registerUser, loginUser, logoutUser, getProfile};
