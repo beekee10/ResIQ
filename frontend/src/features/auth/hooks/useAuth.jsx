@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { AuthContext } from "../auth.context.jsx";
-import { login, logout, regitser } from "../services/auth.api.js";
+import { login, logout, register } from "../services/auth.api.js";
 
 export const useAuth = () =>{
 
@@ -24,7 +24,7 @@ export const useAuth = () =>{
     const handleRegister = async ({username,email,password}) =>{
         setLoading(true);
         try{
-            const data = await regitser({username,email,password}) ;     // register function will return a user and that will be stored inside data
+            const data = await register({username,email,password}) ;     // register function will return a user and that will be stored inside data
             setUser(data.user);
         }
         catch(err){

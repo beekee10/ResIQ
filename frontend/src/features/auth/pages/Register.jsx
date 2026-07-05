@@ -14,7 +14,7 @@ const Register = () => {
     const handleSubmit = (e) =>{
         e.preventDefault();
         handleRegister({username,email,password});
-        navigate("/Home");
+        navigate("/home");
     }
 
     if(loading){

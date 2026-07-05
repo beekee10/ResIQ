@@ -14,7 +14,7 @@ const Login = () => {
     const handleSubmit = (e) =>{
         e.preventDefault();
         handleLogin({email,password});
-        navigate("/Home");
+        navigate("/home");
     }
 
     if(loading){

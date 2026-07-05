@@ -24,7 +24,7 @@ const registerUser = async (req,res) => {
     })
 
     if(isUserExist){
-        res.json({
+        return res.status(400).json({
             message:"Account already exist with this email address or username"
         })
     }

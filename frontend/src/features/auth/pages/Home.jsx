@@ -3,7 +3,7 @@
 const Home = () => {
   return (
     <div>
-      Home
+      <h1>Home page</h1>
     </div>
   )
 }
