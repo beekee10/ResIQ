@@ -112,4 +112,6 @@ const interviewReportSchema = new mongoose.Schema({
     preparationPlan: [preparationPlanSchema]
 }, {timestamps: true})
 
-export const InterviewReport = mongoose.model("InterviewReport", interviewReportSchema);
+const InterviewReportModel = mongoose.model("InterviewReport", interviewReportSchema);
+
+export default InterviewReportModel;
