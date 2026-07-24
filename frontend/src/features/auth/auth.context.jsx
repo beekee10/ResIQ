@@ -11,9 +11,16 @@ export const AuthProvider = ({children}) =>{
     // This lets the app know whether a user is already logged in when it first loads.
     useEffect(() => {
         const getAndSet = async()=>{
-            const data = await getProfile();    // 2. fetches the currently logged-in user's profile from the backend.
-            setUser(data.user);                 // 3. If the backend returns user data, it updates the user state.
-            setLoading(false);                  // 4. Sets loading to false, indicating that the initial authentication check is complete.
+            try {
+                const data = await getProfile();    // 2. fetches the currently logged-in user's profile from the backend.
+                if (data && data.user) {
+                    setUser(data.user);             // 3. If the backend returns user data, it updates the user state.
+                }
+            } catch (error) {
+                console.error("Failed to load user profile:", error);
+            } finally {
+                setLoading(false);                  // 4. Sets loading to false, indicating that the initial authentication check is complete.
+            }
         }
         getAndSet()
     }, []); // 1.runs once when the component mounts.

@@ -1,0 +1,50 @@
+{
+  technical_questions: [
+    'Can you explain how you have designed scalable RESTful APIs and microservices using Node.js and Express?',
+    'How do you implement and manage CI/CD pipelines, and what is your experience with Docker and Kubernetes?',
+    'Given your experience with React, how do you handle state management and performance optimization in large-scale enterprise applications?',    
+    'Can you describe a time when you optimized database queries in MongoDB to improve application performance?',
+    'How do you ensure high availability and security when deploying full-stack applications on cloud platforms like AWS?'
+  ],
+  behavioral_questions: [
+    'Since this role involves mentoring junior developers, can you share an instance where you guided a team member or explained a complex technical concept to someone less experienced?',
+    'Describe a time when you had to collaborate closely with product managers and designers to deliver a feature under a tight deadline.',
+    'Tell me about a challenging problem you faced while developing an application like your Resume Analyzer project, and how you resolved it.',    
+    'How do you handle disagreements within a development team regarding architectural decisions or tech stacks?',
+    'Can you give an example of how you manage your time and prioritize tasks when working on multiple features simultaneously?'
+  ],
+  skill_gaps: [
+    'Experience: The resume shows recent graduation (2025) and internship experience, whereas the job description requires 5+ years of experience.',
+    "DevOps & Containerization: The job description requires knowledge of Docker, Kubernetes, and CI/CD pipelines, which are not explicitly detailed in the resume's experience section.",
+    "Microservices Architecture: The role expects experience with microservices, whereas the candidate's projects primarily reflect monolithic full-stack applications.",
+    'Advanced Cloud & Tools: The job requires robust multi-cloud experience (AWS/Azure/GCP), whereas the resume only lists basic AWS and Firebase.' 
+  ],
+  preparation_plan: [
+    {
+      day: 'Day 1-3',
+      focus: 'Advanced React and State Management',
+      tasks: 'Deep dive into advanced React patterns, custom hooks, performance optimization (memoization, lazy loading), and state management libraries (Redux Toolkit, Context API).'
+    },
+    {
+      day: 'Day 4-6',
+      focus: 'Microservices and Node.js Architecture',
+      tasks: 'Study microservices architecture patterns, API gateways, inter-service communication (REST/gRPC/Message Queues like RabbitMQ or Kafka), and advanced Node.js scaling techniques.'
+    },
+    {
+      day: 'Day 7-9',
+      focus: 'Docker, Kubernetes, and CI/CD',
+      tasks: 'Learn containerization with Docker, orchestration with Kubernetes, and set up a basic CI/CD pipeline using GitHub Actions or Jenkins.'
+    },
+    {
+      day: 'Day 10-12',
+      focus: 'Cloud Platforms (AWS & Azure)',
+      tasks: 'Expand cloud knowledge beyond basics; study AWS services (EC2, S3, ECS, Lambda) and deployment strategies, matching the requirements of enterprise environments.'
+    },
+    {
+      day: 'Day 13-14',
+      focus: 'Mock Interviews and Behavioral Prep',
+      tasks: 'Practice system design interviews, review behavioral stories using the STAR method focusing on leadership and collaboration, and refine project explanations.'
+    }
+  ],
+  match_score: 65
+}
